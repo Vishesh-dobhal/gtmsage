@@ -1,0 +1,58 @@
+import {
+  MapPin,
+  Globe,
+  Search,
+  TrendingUp,
+  Megaphone,
+  MessageCircle,
+  Star,
+  QrCode,
+  Smartphone,
+  Target,
+  Code2,
+  Compass,
+  BrainCircuit,
+  FileText,
+  Link2,
+  Share2,
+  Gauge,
+  Bot,
+  Zap,
+  Inbox,
+  Network,
+  Repeat,
+  Eye,
+  CalendarCheck,
+} from "lucide-react";
+
+export const ICONS = {
+  map: MapPin,
+  globe: Globe,
+  search: Search,
+  trend: TrendingUp,
+  megaphone: Megaphone,
+  chat: MessageCircle,
+  star: Star,
+  qr: QrCode,
+  phone: Smartphone,
+  target: Target,
+  code: Code2,
+  compass: Compass,
+  brain: BrainCircuit,
+  file: FileText,
+  link: Link2,
+  share: Share2,
+  gauge: Gauge,
+  bot: Bot,
+  zap: Zap,
+  inbox: Inbox,
+  network: Network,
+  repeat: Repeat,
+  eye: Eye,
+  calendar: CalendarCheck,
+};
+
+export function Icon({ name, ...props }) {
+  const C = ICONS[name] || Globe;
+  return <C {...props} />;
+}

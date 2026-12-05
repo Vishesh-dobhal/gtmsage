@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────
+   GTM Sage — black / white / electric lime, accent #2FE37A
+   Black #000, dark #111, white #fff, lime #2FE37A, muted #A1A1AA.
+   ─────────────────────────────────────────────── */
+@theme inline {
+  --color-brand-50: #f4f4f5;
+  --color-brand-100: #e4e4e7;
+  --color-brand-200: #d4d4d8;
+  --color-brand-300: #A8F5C8;
+  --color-brand-400: #5CF09A;
+  --color-brand-500: #43EB88;
+  --color-brand-600: #2FE37A; /* brand accent — electric lime */
+  --color-brand-700: #22C766;
+  --color-brand-800: #1a1a1a;
+  --color-brand-900: #111111;
+  --color-brand-950: #000000;
+  --color-lilac: #2FE37A; /* the bright "highlight" panel colour */
+  --color-ink: #000000;
+
+  --font-heading: "ManyChatGravity", sans-serif;
+  --font-body: "ManyChatGravity", sans-serif;
+  --font-brand: "ManyChatGravity", sans-serif;
+}
+
+/* Licensed font: if you add /public/fonts/ManyChatGravity.woff2, re-add:
+   url("/fonts/ManyChatGravity.woff2") format("woff2") to the src below. */
+@font-face {
+  font-family: "ManyChatGravity";
+  src: local("ManyChatGravity");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-brand-600);
+  color: #000;
+}
+
+/* ── Type scale (mirrors reference: 72 / 56 / 28 / 16) ───────── */
+.h-display {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+.t-hero {
+  font-size: clamp(2.2rem, 9.8vw, 3.9rem);
+}
+@media (min-width: 768px) {
+  .t-hero {
+    font-size: clamp(3.8rem, 8vw, 5.2rem);
+  }
+}
+@media (min-width: 1024px) {
+  .t-hero {
+    font-size: clamp(3.2rem, min(4.5vw, 9.8vh), 5.2rem);
+  }
+}
+.t-xl {
+  font-size: clamp(2.6rem, 6.2vw, 4.5rem); /* 72 */
+}
+.t-lg {
+  font-size: clamp(2.1rem, 4.6vw, 3.5rem); /* 56 */
+}
+.sub {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.4vw, 1.125rem);
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+/* Hero entrance: pure CSS so text is never stuck hidden while JS hydrates */
+@keyframes hero-rise { from { transform: translateY(112%); } to { transform: none; } }
+@keyframes hero-fade { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+.hero-rise { animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; }
+.hero-fade { animation: hero-fade 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; }
+@media (prefers-reduced-motion: reduce) { .hero-rise, .hero-fade { animation: none; } }
+
+/* Shared tag pill: hero eyebrow (light bg) + section eyebrow (.tag-pill--lime) */
+.tag-pill {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 9999px;
+  background: #fff;
+  padding: 0.5rem 1rem 0.5rem 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #000;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14), 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+.tag-pill__dot {
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: #2FE37A;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.85), 0 0 10px rgba(47,227,122, 0.9);
+}
+.tag-pill--lime {
+  width: fit-content;
+  background: #2FE37A;
+  padding: 0.5rem 1rem;
+  box-shadow: none;
+}
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── The signature grid-line panel ───────────────────────────── */
+.grid-lines {
+  --gl: rgba(0, 0, 0, 0.09);
+  background-image:
+    linear-gradient(to right, var(--gl) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--gl) 1px, transparent 1px);
+  background-size: 186px 186px;
+}
+.grid-lines-light {
+  --gl: rgba(255, 255, 255, 0.1);
+}
+
+/* film grain, used on the dark hero */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* subtle doodle backdrop for device frames */
+.doodle {
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(47,227,122, 0.09) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 40%, rgba(47,227,122, 0.07) 0 2px, transparent 3px),
+    radial-gradient(circle at 40% 80%, rgba(47,227,122, 0.08) 0 2px, transparent 3px);
+  background-size: 46px 46px, 62px 62px, 54px 54px;
+}
+
+/* ── Marquees (pure CSS, GPU friendly) ───────────────────────── */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-speed, 40s) linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
