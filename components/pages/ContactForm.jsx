@@ -8,7 +8,7 @@ import { E } from "@/components/services/fx";
 const SERVICES = ["Website", "Google presence", "Local SEO", "Chat automation", "Not sure yet"];
 
 const field =
-  "w-full rounded-xl bg-white px-4 py-3 font-body text-[0.95rem] text-black outline-none ring-1 ring-black/15 transition placeholder:text-black/35 focus:ring-2 focus:ring-black";
+  "w-full rounded-xl bg-white px-4 py-3 font-body text-[16px] text-black outline-none ring-1 ring-black/15 transition placeholder:text-black/35 focus:ring-2 focus:ring-black";
 const label = "mb-1.5 block font-body text-[12px] uppercase tracking-[0.08em] text-[#52525b]";
 
 export default function ContactForm() {
@@ -61,8 +61,8 @@ export default function ContactForm() {
           <span className="grid h-14 w-14 place-items-center rounded-full bg-[#2FE37A]">
             <CheckCircle2 size={28} />
           </span>
-          <h2 className="font-heading text-2xl font-medium">Message sent. Thank you!</h2>
-          <p className="max-w-[380px] font-body text-[0.95rem] text-[#52525b]">
+          <h2 className="font-heading t-h3">Message sent. Thank you!</h2>
+          <p className="max-w-[380px] font-body text-[16px] text-[#52525b]">
             We’ll reply within one working day with a clear plan.
           </p>
           <button
@@ -75,7 +75,7 @@ export default function ContactForm() {
         </div>
       ) : (
         <form onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
-          <h2 className="font-heading text-xl font-medium sm:col-span-2 sm:text-2xl">Send us a message</h2>
+          <h2 className="font-heading sm:col-span-2 t-h3">Send us a message</h2>
 
           <div>
             <label htmlFor="cf-name" className={label}>Name</label>
@@ -111,7 +111,7 @@ export default function ContactForm() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="group inline-flex h-12 items-center gap-2 rounded-full bg-[#2FE37A] px-7 font-body text-[15px] font-medium text-black transition-colors duration-300 hover:bg-black hover:text-white disabled:opacity-60"
+              className="group inline-flex h-12 items-center gap-2 rounded-full bg-[#2FE37A] px-7 font-body text-[14px] font-medium text-black transition-colors duration-300 hover:bg-black hover:text-white disabled:opacity-60"
             >
               {status === "sending" ? (
                 <>Sending <Loader2 size={17} className="animate-spin" /></>

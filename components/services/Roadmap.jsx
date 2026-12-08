@@ -48,10 +48,10 @@ function Phase({ ph, i, p }) {
         </motion.div>
 
         <motion.div style={{ opacity: textOpacity, y: textY }}>
-          <h3 className="font-heading text-[clamp(1.4rem,2.3vw,2rem)] font-medium leading-[1.1] tracking-[-0.025em] text-black">
+          <h3 className="font-heading text-black t-h3">
             {ph.title}
           </h3>
-          <p className="mt-3 font-body text-[0.95rem] leading-relaxed text-[#52525b]">{ph.text}</p>
+          <p className="mt-3 font-body text-[16px] leading-relaxed text-[#52525b]">{ph.text}</p>
           <ul className="mt-4 flex flex-wrap gap-2">
             {ph.chips.map((c) => (
               <li
@@ -104,11 +104,11 @@ export default function Roadmap() {
               <p className="tag-pill tag-pill--lime mb-4">
                 {ROADMAP.eyebrow}
               </p>
-              <h2 className="max-w-[20ch] font-heading text-[clamp(1.7rem,3.2vw,2.8rem)] font-medium leading-[1.06] tracking-[-0.03em]">
+              <h2 className="max-w-[20ch] font-heading t-h2">
                 {ROADMAP.title}
               </h2>
             </div>
-            <p className="max-w-[320px] font-body text-[0.95rem] leading-snug text-[#52525b]">{ROADMAP.sub}</p>
+            <p className="max-w-[320px] font-body text-[16px] leading-snug text-[#52525b]">{ROADMAP.sub}</p>
           </div>
         </div>
 

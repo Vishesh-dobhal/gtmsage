@@ -15,11 +15,11 @@ const VARIANTS = {
 };
 
 const SIZES = {
-  sm: "h-11 px-6 text-[0.95rem]",
-  nav: "h-12 px-8 text-[1rem]",
-  md: "h-[3.6rem] px-8 text-base",
-  lg: "h-[4.2rem] px-10 text-lg",
-  block: "!flex mx-auto h-12 w-full max-w-[260px] text-[0.95rem]",
+  sm: "h-11 px-6 text-[14px]",
+  nav: "h-12 px-8 text-[14px]",
+  md: "h-[3.6rem] px-8 text-[14px]",
+  lg: "h-[4.2rem] px-10 text-[16px]",
+  block: "!flex mx-auto h-12 w-full max-w-[260px] text-[14px]",
 };
 
 /**
@@ -39,7 +39,7 @@ export default function Button({
     <motion.a
       href={href}
       whileTap={{ scale: 0.97 }}
-      className={`group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-body font-medium transition-colors duration-300 ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
+      className={`group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-body font-semibold transition-colors duration-300 ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
       {...rest}
     >
       <span className="relative block h-[1.25em] overflow-hidden leading-[1.25]">

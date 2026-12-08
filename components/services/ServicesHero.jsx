@@ -14,7 +14,7 @@ function PillBtn({ href, children, solid }) {
     <motion.a
       href={href}
       whileTap={{ scale: 0.96 }}
-      className={`group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-full px-7 font-body text-[15px] font-medium transition-colors duration-300 ${
+      className={`group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-full px-7 font-body text-[14px] font-medium transition-colors duration-300 ${
         solid ? "bg-[#2FE37A] text-black hover:bg-black hover:text-white" : "text-black ring-1 ring-inset ring-black/30 hover:bg-black/5 hover:ring-black"
       }`}
     >
@@ -145,7 +145,7 @@ export default function ServicesHero() {
           </motion.p>
 
           <h1
-            className="font-heading text-[clamp(2.1rem,4.6vw,3.9rem)] font-medium leading-[1.04] tracking-[-0.03em]"
+            className="font-heading t-h1"
             aria-label={SERVICES_HERO.lines.join(" ")}
           >
             <SplitLines lines={SERVICES_HERO.lines} delay={0.2} stagger={0.02} />
@@ -162,7 +162,7 @@ export default function ServicesHero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.95, ease: E }}
-            className="mt-6 max-w-[520px] font-body text-[1.02rem] leading-relaxed text-[#52525b]"
+            className="mt-6 max-w-[520px] font-body text-[16px] leading-relaxed text-[#52525b]"
           >
             {SERVICES_HERO.sub}
           </motion.p>

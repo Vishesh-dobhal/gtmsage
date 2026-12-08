@@ -181,7 +181,7 @@ function Pinned() {
                 transition={{ duration: 0.5, ease: E }}
                 className="mx-auto max-w-[620px] text-center"
               >
-                <h3 className="h-display text-[clamp(2rem,4.3vw,3.5rem)] leading-[0.95]">{s.title}</h3>
+                <h3 className="h-display t-h2">{s.title}</h3>
                 <p className="sub mx-auto mt-5 max-w-[500px]">{s.text}</p>
               </motion.div>
             </AnimatePresence>

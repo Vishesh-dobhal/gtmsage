@@ -86,7 +86,7 @@ export default function ServicesCTA() {
 
       <div className="mx-auto my-12 flex max-w-[1100px] flex-col items-center gap-8 px-4 text-center md:my-20">
         <h2
-          className="font-heading text-[clamp(1.9rem,4vw,3.4rem)] font-medium leading-[1.05] tracking-[-0.03em]"
+          className="font-heading t-cta"
           aria-label="Let's build your growth system."
         >
           <SplitLines lines={["Let's build your", "growth system."]} view stagger={0.02} />
@@ -96,7 +96,7 @@ export default function ServicesCTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, delay: 0.3, ease: E }}
-          className="max-w-[460px] font-body text-[1rem] leading-relaxed text-[#52525b]"
+          className="max-w-[460px] font-body text-[16px] leading-relaxed text-[#52525b]"
         >
           Get discovered, build local trust, capture qualified leads and convert them automatically.
         </motion.p>

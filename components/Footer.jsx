@@ -28,7 +28,7 @@ const SOCIAL_ICONS = {
 function Col({ title, children }) {
   return (
     <div>
-      <h4 className="font-body text-[0.9rem] uppercase text-white/55">{title}</h4>
+      <h4 className="font-body text-[14px] uppercase text-white/55">{title}</h4>
       <ul className="mt-5 space-y-3">{children}</ul>
     </div>
   );
@@ -44,7 +44,7 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <Logo markClass="h-10 w-10" className="[&>span:last-child]:text-[2.4rem]" />
-            <p className="mt-6 max-w-[430px] font-body text-[0.95rem] leading-snug text-white/70">{FOOTER.blurb}</p>
+            <p className="mt-6 max-w-[430px] font-body text-[16px] leading-snug text-white/70">{FOOTER.blurb}</p>
 
             <div className="mt-10 grid grid-cols-2 gap-8 sm:max-w-[560px]">
               <Col title="Services">
@@ -100,14 +100,14 @@ export default function Footer() {
                 <br />
                 what&apos;s next.
               </p>
-              <span className="mt-5 inline-flex items-center gap-2 border-b border-ink/70 pb-px font-body text-[0.95rem]">
+              <span className="mt-5 inline-flex items-center gap-2 border-b border-ink/70 pb-px font-body text-[16px]">
                 Start a project →
               </span>
             </div>
           </motion.a>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-[0.85rem] text-white/55 sm:flex-row sm:items-center">
+        <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-[14px] text-white/55 sm:flex-row sm:items-center">
           <span>© 2026 GTM Sage. All rights reserved.</span>
           <span className="flex gap-6">
             <a href="/privacy-policy" className="transition-colors hover:text-white">Privacy</a>

@@ -103,7 +103,7 @@ export default function Hero() {
         style={{ y: copyY }}
         className="relative z-10 mx-auto flex w-full max-w-[1500px] flex-1 flex-col justify-center px-5 pb-8 pt-32 md:px-10 md:pt-36 lg:pt-32"
       >
-        <h1 className="shrink-0 font-heading text-[clamp(1.8rem,5.2vw,4.1rem)] font-medium leading-[1.04] tracking-[-0.03em]" aria-label={HERO.lines.join(" ")}>
+        <h1 className="shrink-0 font-heading t-h1" aria-label={HERO.lines.join(" ")}>
           {HERO.lines.map((line, i) => (
             <span key={i} className="block overflow-hidden whitespace-nowrap pb-[0.07em]" aria-hidden="true">
               <span className="hero-rise block" style={{ "--d": `${0.1 + i * 0.08}s` }}>
@@ -115,7 +115,7 @@ export default function Hero() {
 
         <p
           style={{ "--d": "0.5s" }}
-          className="hero-fade mt-6 max-w-[540px] shrink-0 font-body text-[1.15rem] leading-relaxed text-[#3f3f46] lg:mt-5"
+          className="hero-fade mt-6 max-w-[540px] shrink-0 font-body t-lead text-[#3f3f46] lg:mt-5"
         >
           {HERO.sub}
         </p>

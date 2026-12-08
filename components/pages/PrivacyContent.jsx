@@ -43,7 +43,7 @@ const SECTIONS = [
         <ul className="mt-5 grid gap-3">
           {collect.map(([t, d]) => (
             <li key={t} className="rounded-2xl bg-black/[0.04] p-5 ring-1 ring-black/5">
-              <p className="font-heading text-[1.05rem] font-medium text-black">{t}</p>
+              <p className="font-heading text-[18px] font-medium text-black">{t}</p>
               <p className="mt-1.5">{d}</p>
             </li>
           ))}
@@ -60,7 +60,7 @@ const SECTIONS = [
         <ul className="mt-5 grid gap-3 sm:grid-cols-2">
           {uses.map(([t, d]) => (
             <li key={t} className="rounded-2xl bg-black p-5 text-white/75">
-              <p className="font-heading text-[1.05rem] font-medium text-[#2FE37A]">{t}</p>
+              <p className="font-heading text-[18px] font-medium text-[#2FE37A]">{t}</p>
               <p className="mt-1.5">{d}</p>
             </li>
           ))}
@@ -187,7 +187,7 @@ export default function PrivacyContent() {
             <span className="tag-pill__dot animate-pulse" />
             Legal & compliance
           </motion.p>
-          <h1 className="mt-6 font-heading text-[clamp(2.4rem,6vw,5rem)] font-medium leading-[1] tracking-[-0.035em]" aria-label="Privacy Policy">
+          <h1 className="mt-6 font-heading t-h1" aria-label="Privacy Policy">
             <span className="block overflow-hidden pb-[0.1em]" aria-hidden="true">
               <motion.span
                 className="block"
@@ -210,7 +210,7 @@ export default function PrivacyContent() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.5, ease: E }}
-            className="mt-8 flex flex-wrap gap-2.5 font-body text-[0.85rem]"
+            className="mt-8 flex flex-wrap gap-2.5 font-body text-[14px]"
           >
             {[
               [Calendar, `Effective: ${EFFECTIVE_DATE}`],
@@ -226,7 +226,7 @@ export default function PrivacyContent() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.65, ease: E }}
-            className="mt-8 max-w-[820px] font-body text-[1.05rem] leading-relaxed text-[#52525b]"
+            className="mt-8 max-w-[820px] font-body text-[18px] leading-relaxed text-[#52525b]"
           >
             {INTRO}
           </motion.p>
@@ -242,7 +242,7 @@ export default function PrivacyContent() {
                 <li key={s.id}>
                   <a
                     href={`#${s.id}`}
-                    className={`-ml-px flex items-center gap-3 border-l-2 py-2 pl-4 font-body text-[0.9rem] transition-colors duration-300 ${
+                    className={`-ml-px flex items-center gap-3 border-l-2 py-2 pl-4 font-body text-[14px] transition-colors duration-300 ${
                       active === s.id ? "border-[#2FE37A] font-medium text-black" : "border-transparent text-black/45 hover:text-black"
                     }`}
                   >
@@ -267,14 +267,14 @@ export default function PrivacyContent() {
                 className="scroll-mt-28 rounded-[1.75rem] p-7 ring-1 ring-black/10 md:p-9"
               >
                 <div className="flex items-center gap-4">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#2FE37A] font-heading text-[1rem] font-medium">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#2FE37A] font-heading text-[16px] font-medium">
                     {i + 1}
                   </span>
-                  <h2 id={`${s.id}-h`} className="font-heading text-[clamp(1.35rem,2.4vw,1.9rem)] font-medium leading-tight tracking-[-0.02em]">
+                  <h2 id={`${s.id}-h`} className="font-heading t-h3">
                     {s.title}
                   </h2>
                 </div>
-                <div className="mt-5 font-body text-[1rem] leading-relaxed text-[#52525b]">{s.body}</div>
+                <div className="mt-5 font-body text-[16px] leading-relaxed text-[#52525b]">{s.body}</div>
               </motion.section>
             ))}
           </div>

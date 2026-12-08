@@ -22,7 +22,7 @@ function MegaPill({ children }) {
       href="mailto:hello@gtmsage.com"
       onPointerMove={move}
       whileTap={{ scale: 0.985 }}
-      className="group relative mx-auto flex h-[56px] w-full max-w-[340px] items-center justify-center overflow-hidden rounded-full bg-lilac font-body text-base font-medium text-ink sm:h-[64px] sm:max-w-[380px] sm:text-lg"
+      className="group relative mx-auto flex h-[56px] w-full max-w-[340px] items-center justify-center overflow-hidden rounded-full bg-lilac font-body text-[14px] font-semibold text-ink sm:h-[64px] sm:max-w-[380px] sm:text-lg"
       style={{ "--x": "50%", "--y": "50%" }}
     >
       <span
@@ -74,7 +74,7 @@ export default function FinalCTA() {
         </motion.p>
 
         <motion.h2
-          className="h-display mx-auto max-w-[16ch] text-[clamp(2.4rem,7vw,6rem)]"
+          className="h-display mx-auto max-w-[16ch] t-cta"
           aria-label={HOME.cta.lines.join(" ")}
           initial="hidden"
           whileInView="show"

@@ -20,7 +20,7 @@ function Detail({ p }) {
     >
       <motion.p
         variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: E } } }}
-        className="max-w-[58ch] font-body text-[0.95rem] leading-relaxed text-[#52525b]"
+        className="max-w-[58ch] font-body text-[16px] leading-relaxed text-[#52525b]"
       >
         {p.intro}
       </motion.p>
@@ -50,8 +50,8 @@ function Detail({ p }) {
               <Icon name={f.icon} size={17} strokeWidth={1.7} />
             </span>
             <div>
-              <h4 className="font-body text-[0.95rem] font-medium leading-tight text-black">{f.title}</h4>
-              <p className="mt-1.5 font-body text-[0.84rem] leading-snug text-[#52525b]">{f.text}</p>
+              <h4 className="font-body text-black t-h4">{f.title}</h4>
+              <p className="mt-1.5 font-body text-[14px] leading-snug text-[#52525b]">{f.text}</p>
             </div>
           </motion.li>
         ))}
@@ -64,7 +64,7 @@ function Detail({ p }) {
         <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white text-black">
           <Check size={14} strokeWidth={3} />
         </span>
-        <p className="font-body text-[0.9rem] font-medium leading-snug">{p.outcome}</p>
+        <p className="font-body text-[14px] font-medium leading-snug">{p.outcome}</p>
       </motion.div>
     </motion.div>
   );
@@ -156,7 +156,7 @@ export default function Pillars() {
             <p className="mb-5 w-fit rounded-full bg-[#2FE37A] px-4 py-2 font-body text-[12px] uppercase tracking-[0.08em] text-black">
               Solution pillars
             </p>
-            <h2 className="font-heading text-[clamp(1.9rem,3.4vw,2.9rem)] font-medium leading-[1.06] tracking-[-0.03em]" aria-label="Every pillar. One system.">
+            <h2 className="font-heading t-h2" aria-label="Every pillar. One system.">
               <SplitLines lines={["Every pillar.", "One system."]} view stagger={0.02} />
             </h2>
           </div>
@@ -165,7 +165,7 @@ export default function Pillars() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.2, ease: E }}
-            className="max-w-[400px] font-body text-[1rem] leading-relaxed text-[#52525b]"
+            className="max-w-[400px] font-body text-[16px] leading-relaxed text-[#52525b]"
           >
             Each one stands alone and plugs into the next — so visibility turns into inquiries, and inquiries into customers.
           </motion.p>

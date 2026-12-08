@@ -72,7 +72,7 @@ export default function Problem() {
             <p className="tag-pill tag-pill--lime mb-4">
               {VALUE_PROP.eyebrow}
             </p>
-            <h2 className="mb-10 max-w-[620px] font-body text-[0.95rem] uppercase leading-snug tracking-[0.01em] text-[#52525b] md:mb-14">
+            <h2 className="mb-10 max-w-[620px] font-body text-[16px] uppercase leading-snug tracking-[0.01em] text-[#52525b] md:mb-14">
               {VALUE_PROP.title}
             </h2>
             <ul className="space-y-5 md:space-y-8">

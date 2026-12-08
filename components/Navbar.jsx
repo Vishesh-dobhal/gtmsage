@@ -46,15 +46,16 @@ export default function Navbar({ onLight = false }) {
         >
           {/* left: logo + language */}
           <div className="flex min-w-0 items-center gap-6">
-            <a href="/" aria-label="GTM Sage home" className="relative flex h-9 items-center gap-2 overflow-hidden">
+            <a href="/" aria-label="GTM Sage home" className="relative flex h-9 items-center gap-0.5 overflow-hidden">
               <LogoMark className="h-8 w-8 shrink-0" />
-              {/* wordmark slides left (behind the G) and vanishes once the hero is scrolled past */}
+              {/* the mark IS the "G" of GTM Sage, so the wordmark is just "TM Sage"; it slides left (behind the G) and vanishes once the hero is scrolled past, leaving only the G */}
               <span
+                aria-hidden="true"
                 className={`font-brand text-[1.65rem] font-extrabold leading-none tracking-[-0.04em] whitespace-nowrap transition-all duration-500 ease-[var(--ease-out)] ${
-                  pill ? "-ml-2 max-w-0 -translate-x-8 opacity-0" : "max-w-[160px] translate-x-0 opacity-100"
+                  pill ? "-ml-1 max-w-0 -translate-x-8 opacity-0" : "max-w-[160px] translate-x-0 opacity-100"
                 }`}
               >
-                GTM Sage
+                TM Sage
               </span>
             </a>
           </div>
@@ -65,7 +66,7 @@ export default function Navbar({ onLight = false }) {
               <a
                 key={l.href}
                 href={l.href}
-                className="group relative whitespace-nowrap font-body text-[0.95rem] uppercase tracking-[0.01em] xl:text-[1rem]"
+                className="group relative whitespace-nowrap font-body text-[14px] font-medium uppercase tracking-[0.01em]"
               >
                 {l.label}
                 <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-300 group-hover:scale-x-100" />
@@ -75,7 +76,7 @@ export default function Navbar({ onLight = false }) {
 
           {/* right: log in + CTA */}
           <div className="flex items-center justify-end gap-5 xl:gap-9">
-            <a href="#contact" className="hidden whitespace-nowrap font-body text-[1rem] uppercase sm:block">
+            <a href="#contact" className="hidden whitespace-nowrap font-body text-[14px] font-medium uppercase sm:block">
               Log in
             </a>
             <span className="hidden sm:block">

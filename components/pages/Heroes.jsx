@@ -29,7 +29,7 @@ export function Btn({ href, children, tone = "lime" }) {
     <motion.a
       href={href}
       whileTap={{ scale: 0.96 }}
-      className={`group inline-flex h-12 items-center gap-2 rounded-full px-7 font-body text-[15px] font-medium transition-colors duration-300 ${tones[tone]}`}
+      className={`group inline-flex h-12 items-center gap-2 rounded-full px-7 font-body text-[14px] font-semibold transition-colors duration-300 ${tones[tone]}`}
     >
       {children}
       <ArrowUpRight size={17} className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -81,8 +81,8 @@ function AboutCard() {
                 <Icon size={20} strokeWidth={1.8} />
               </span>
               <span>
-                <span className="block font-heading text-[1.05rem] font-medium leading-tight">{t}</span>
-                <span className="mt-1 block font-body text-[0.9rem] leading-snug text-[#52525b]">{d}</span>
+                <span className="block font-heading text-[18px] font-medium leading-tight">{t}</span>
+                <span className="mt-1 block font-body text-[14px] leading-snug text-[#52525b]">{d}</span>
               </span>
             </motion.li>
           ))}
@@ -130,7 +130,7 @@ export function AboutHero() {
        <div>
         <Pill>About GTM Sage (Go-To-Market Sage)</Pill>
         <h1
-          className="font-heading text-[clamp(1.55rem,6.4vw,2.2rem)] md:text-[clamp(1.9rem,3.7vw,3.3rem)] font-medium leading-[1.06] tracking-[-0.03em]"
+          className="font-heading t-h2-lg"
           aria-label="Helping India's most trusted regional businesses get discovered, chosen, and recommended — automatically."
         >
           <SplitLines lines={["Helping India’s most trusted", "regional businesses get", "discovered, chosen, and", "recommended — automatically."]} delay={0.2} stagger={0.012} />
@@ -146,7 +146,7 @@ export function AboutHero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 1, ease: E }}
-          className="mt-8 max-w-[600px] font-body text-[1rem] leading-relaxed text-[#52525b]"
+          className="mt-8 max-w-[600px] font-body text-[16px] leading-relaxed text-[#52525b]"
         >
           Great local businesses are built on decades of reputation, craftsmanship, and personal relationships. Yet online,
           noisy competitors often win simply because they show up first on Google, reply faster on WhatsApp, or get
@@ -216,8 +216,8 @@ function WhyCard() {
                 <Icon size={20} strokeWidth={1.8} />
               </span>
               <span>
-                <span className="block font-heading text-[1.05rem] font-medium leading-tight">{t}</span>
-                <span className="mt-1 block font-body text-[0.9rem] leading-snug text-[#52525b]">{d}</span>
+                <span className="block font-heading text-[18px] font-medium leading-tight">{t}</span>
+                <span className="mt-1 block font-body text-[14px] leading-snug text-[#52525b]">{d}</span>
               </span>
             </motion.li>
           ))}
@@ -266,7 +266,7 @@ export function WhyHero() {
        <div>
         <Pill>Why GTM Sage · Your Go-To-Market Guru</Pill>
         <h1
-          className="max-w-[900px] font-heading text-[clamp(1.3rem,5.6vw,1.9rem)] md:text-[clamp(1.7rem,3vw,2.7rem)] font-medium leading-[1.08] tracking-[-0.03em]"
+          className="max-w-[900px] font-heading t-h2"
           aria-label="Building conversion-ready, SEO & GEO-engineered websites that help India's most trusted regional businesses get discovered, chosen, and recommended — automatically."
         >
           <SplitLines lines={["Building conversion-ready,", "SEO & GEO-engineered websites", "that help India’s most trusted", "regional businesses get", "discovered, chosen, and", "recommended — automatically."]} delay={0.2} stagger={0.01} />
@@ -282,7 +282,7 @@ export function WhyHero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.9, ease: E }}
-          className="mt-6 max-w-[600px] font-body text-[1rem] leading-relaxed text-[#52525b]"
+          className="mt-6 max-w-[600px] font-body text-[16px] leading-relaxed text-[#52525b]"
         >
           Great local businesses are built on decades of reputation, craftsmanship, and personal relationships. Yet online,
           noisy competitors often win simply because they show up first on Google, reply faster on WhatsApp, or get
@@ -312,7 +312,7 @@ export function WhyHero() {
             transition={{ duration: 0.8, delay: 1.1 + i * 0.12, ease: E }}
             className="py-6 pr-4"
           >
-            <p className="font-heading text-[clamp(2rem,5vw,4.5rem)] font-medium leading-none tracking-[-0.04em]">{s.v}</p>
+            <p className="font-heading text-[clamp(2rem,5vw,4.5rem)] font-normal leading-none tracking-[-0.04em]">{s.v}</p>
             <p className="mt-2 font-body text-[12px] uppercase tracking-[0.08em] text-[#52525b]">{s.l}</p>
           </motion.div>
         ))}
@@ -349,7 +349,7 @@ export function ContactHero() {
       </div>
       <Pill>Contact</Pill>
       <h1
-        className="max-w-[900px] font-heading text-[clamp(2.1rem,4.6vw,3.9rem)] font-medium leading-[1.04] tracking-[-0.03em]"
+        className="max-w-[900px] font-heading t-h1"
         aria-label="Let's grow your business together."
       >
         <SplitLines lines={["Let’s grow your", "business together."]} delay={0.2} stagger={0.02} />
@@ -365,7 +365,7 @@ export function ContactHero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.9, ease: E }}
-        className="mt-6 max-w-[460px] font-body text-[1.02rem] leading-relaxed text-[#52525b]"
+        className="mt-6 max-w-[460px] font-body text-[16px] leading-relaxed text-[#52525b]"
       >
         Tell us about your business and we’ll reply within one working day with a clear plan.
       </motion.p>
@@ -384,7 +384,7 @@ export function ContactHero() {
               <Icon size={18} />
             </span>
             <p className="mt-4 font-body text-[12px] uppercase tracking-[0.08em] text-[#52525b] group-hover:text-black">{t}</p>
-            <p className="mt-1 font-body text-[0.95rem] font-medium">{v}</p>
+            <p className="mt-1 font-body text-[16px] font-medium">{v}</p>
           </motion.a>
         ))}
       </div>

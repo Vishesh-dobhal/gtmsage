@@ -45,7 +45,7 @@ export function Solution() {
         <p
           ref={ref}
           aria-label={HOME.solution}
-          className="mt-8 max-w-[1100px] font-heading text-[clamp(1.6rem,3.6vw,3.2rem)] font-medium leading-[1.15] tracking-[-0.025em]"
+          className="mt-8 max-w-[1100px] font-heading t-h2"
         >
           {words.map((w, i) => (
             <Word key={i} word={w} i={i} total={words.length} progress={scrollYProgress} />
@@ -100,7 +100,7 @@ export function BenefitsStats() {
           whileInView="show"
           viewport={{ once: true, amount: 0.4 }}
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1 } } }}
-          className="mx-auto max-w-[900px] text-center font-heading text-[clamp(2rem,4.6vw,3.9rem)] font-medium leading-[1.06] tracking-[-0.03em]"
+          className="mx-auto max-w-[900px] text-center font-heading t-h2"
         >
           {["Whatever your industry,", "GTMSAGE works for you"].map((l) => (
             <span key={l} className="block overflow-hidden pb-[0.12em] -mb-[0.12em]" aria-hidden="true">
@@ -134,7 +134,7 @@ export function BenefitsStats() {
               >
                 <Check size={18} strokeWidth={3} />
               </motion.span>
-              <span className="font-heading text-[1.1rem] font-medium leading-tight">{b}</span>
+              <span className="font-heading t-h4">{b}</span>
             </motion.li>
           ))}
         </ul>
@@ -149,11 +149,11 @@ export function BenefitsStats() {
               transition={{ duration: 0.9, delay: i * 0.12, ease: E }}
               className="group relative bg-[#2FE37A] p-8 text-black transition-colors duration-500 hover:bg-white md:p-10"
             >
-              <p className="font-heading text-[clamp(3.4rem,7vw,5.6rem)] font-medium leading-none tracking-[-0.05em]">
+              <p className="font-heading text-[clamp(3.4rem,7vw,5.6rem)] font-normal leading-none tracking-[-0.05em]">
                 <Counter value={s.value} suffix={s.suffix} />
               </p>
               <span className="mt-5 block h-[3px] w-12 bg-black transition-all duration-500 group-hover:w-24" />
-              <p className="mt-4 font-body text-[1rem] leading-snug text-black/80">{s.text}</p>
+              <p className="mt-4 font-body text-[16px] leading-snug text-black/80">{s.text}</p>
             </motion.div>
           ))}
         </div>

@@ -39,7 +39,7 @@ function Eyebrow({ children, dark = false, center = false }) {
 }
 
 /** Masked word-by-word rise for section titles. */
-function Title({ lines, dark = false, center = false, className = "" }) {
+function Title({ lines, dark = false, center = false, size = "t-h2", className = "" }) {
   return (
     <motion.h2
       aria-label={lines.join(" ")}
@@ -47,7 +47,7 @@ function Title({ lines, dark = false, center = false, className = "" }) {
       whileInView="show"
       viewport={view}
       variants={{ hidden: {}, show: { transition: { staggerChildren: 0.09 } } }}
-      className={`mt-5 font-heading text-[clamp(1.9rem,4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.03em] ${
+      className={`mt-5 font-heading ${size} ${
         dark ? "text-white" : "text-black"
       } ${center ? "text-center" : ""} ${className}`}
     >
@@ -84,7 +84,7 @@ function SearchMock() {
       />
       <Reveal>
         <div className="rounded-[2rem] bg-white p-6 shadow-[0_30px_80px_rgba(0,0,0,0.12)] ring-1 ring-black/10">
-          <div className="flex items-center gap-3 rounded-full bg-black/[0.05] px-4 py-3 font-body text-[0.95rem]">
+          <div className="flex items-center gap-3 rounded-full bg-black/[0.05] px-4 py-3 font-body text-[16px]">
             <Search size={16} className="text-black/50" />
             <motion.span
               className="overflow-hidden whitespace-nowrap"
@@ -114,10 +114,10 @@ function SearchMock() {
                 }`}
               >
                 <span>
-                  <span className="block text-[0.95rem] font-medium">{x.n}</span>
+                  <span className="block text-[16px] font-medium">{x.n}</span>
                   <span className="block text-[12px] uppercase tracking-[0.06em] opacity-70">{x.t}</span>
                 </span>
-                <span className="flex items-center gap-1 text-[0.95rem] font-medium">
+                <span className="flex items-center gap-1 text-[16px] font-medium">
                   <Star size={14} fill="currentColor" /> {x.r}
                 </span>
               </motion.li>
@@ -128,7 +128,7 @@ function SearchMock() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={view}
             transition={{ duration: 0.8, delay: 1.9, ease: E }}
-            className="mt-4 flex items-center gap-3 rounded-2xl bg-black px-4 py-3 font-body text-[0.85rem] text-white"
+            className="mt-4 flex items-center gap-3 rounded-2xl bg-black px-4 py-3 font-body text-[14px] text-white"
           >
             <MessageCircle size={18} className="text-[#2FE37A]" />
             <span>“Hi! Can you share today’s gold rate?”</span>
@@ -150,7 +150,7 @@ export function OriginStory() {
           <Reveal delay={0.1} className="mt-8">
             <figure className="relative rounded-3xl bg-black p-7 text-white md:p-9">
               <Quote size={34} className="mb-3 text-[#2FE37A]" />
-              <blockquote className="font-heading text-[clamp(1.1rem,1.9vw,1.45rem)] leading-snug">
+              <blockquote className="font-heading t-lead">
                 Across India, the best jewellers, steel and building-material dealers, doctors, builders, and hospitality
                 owners are often the ones with the strongest offline word of mouth — yet online, they remain invisible or
                 lose buyers to slow follow-ups.
@@ -158,7 +158,7 @@ export function OriginStory() {
             </figure>
           </Reveal>
           <Reveal delay={0.15}>
-            <p className="mt-8 max-w-[620px] font-body text-[1rem] leading-relaxed text-[#52525b]">
+            <p className="mt-8 max-w-[620px] font-body text-[16px] leading-relaxed text-[#52525b]">
               When a family searches for a trusted showroom, a specialist clinic, a reliable supplier, or a stay in their
               city, they make up their minds in seconds. They check Google Maps ratings, scan websites, ask AI assistants
               like ChatGPT and Gemini for recommendations, and message on WhatsApp or Instagram expecting an immediate
@@ -166,7 +166,7 @@ export function OriginStory() {
             </p>
           </Reveal>
           <Reveal delay={0.2}>
-            <p className="mt-5 max-w-[620px] font-body text-[1rem] leading-relaxed text-[#52525b]">
+            <p className="mt-5 max-w-[620px] font-body text-[16px] leading-relaxed text-[#52525b]">
               We founded <strong className="text-black">GTM Sage (Go-To-Market Sage)</strong> after watching hundreds of
               hardworking Indian business owners struggle with fragmented agencies, confusing software tools, and counter
               friction — where happy customers walked out after billing without leaving a Google review, and warm WhatsApp
@@ -223,8 +223,8 @@ export function Philosophy() {
                 <span className="grid h-12 w-12 place-items-center rounded-full bg-black text-[#2FE37A] transition-transform duration-500 group-hover:rotate-[360deg]">
                   <Icon size={22} strokeWidth={1.8} />
                 </span>
-                <h3 className="mt-6 font-heading text-[1.3rem] font-medium leading-tight">{t}</h3>
-                <p className="mt-3 font-body text-[0.95rem] leading-relaxed text-[#52525b]">{d}</p>
+                <h3 className="mt-6 font-heading t-h3">{t}</h3>
+                <p className="mt-3 font-body text-[16px] leading-relaxed text-[#52525b]">{d}</p>
               </motion.div>
             </Reveal>
           ))}
@@ -254,7 +254,7 @@ export function Pillars() {
             <Title lines={["Six unified pillars built for", "Indian regional growth."]} />
           </div>
           <Reveal delay={0.1}>
-            <p className="font-body text-[1rem] leading-relaxed text-[#52525b]">
+            <p className="font-body text-[16px] leading-relaxed text-[#52525b]">
               GTM Sage’s end-to-end Go-To-Market architecture — one connected system, from the first search to the closed
               sale.
             </p>
@@ -278,10 +278,10 @@ export function Pillars() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </div>
-              <h3 className="mt-8 font-heading text-[1.35rem] font-medium leading-tight transition-colors duration-500 group-hover:text-white">
+              <h3 className="mt-8 font-heading transition-colors duration-500 group-hover:text-white t-h3">
                 {t}
               </h3>
-              <p className="mt-3 font-body text-[0.93rem] leading-relaxed text-[#52525b] transition-colors duration-500 group-hover:text-white/70">
+              <p className="mt-3 font-body text-[16px] leading-relaxed text-[#52525b] transition-colors duration-500 group-hover:text-white/70">
                 {d}
               </p>
               <span className="absolute bottom-0 left-0 h-[3px] w-0 bg-[#2FE37A] transition-all duration-700 group-hover:w-full" />
@@ -324,8 +324,8 @@ export function MissionValues() {
                 <span className="grid h-12 w-12 place-items-center rounded-full bg-[#2FE37A] text-black transition-colors duration-500 group-hover:bg-black group-hover:text-[#2FE37A]">
                   <Icon size={22} strokeWidth={1.8} />
                 </span>
-                <h3 className="mt-6 font-heading text-[1.8rem] font-medium">{k}</h3>
-                <p className="mt-3 font-body text-[1rem] leading-relaxed text-white/70 transition-colors duration-500 group-hover:text-black/75">{d}</p>
+                <h3 className="mt-6 font-heading t-h3">{k}</h3>
+                <p className="mt-3 font-body text-[16px] leading-relaxed text-white/70 transition-colors duration-500 group-hover:text-black/75">{d}</p>
               </div>
             </Reveal>
           ))}
@@ -341,8 +341,8 @@ export function MissionValues() {
                 <span className="mt-4 grid h-11 w-11 place-items-center rounded-full bg-[#2FE37A]">
                   <Icon size={20} strokeWidth={1.8} />
                 </span>
-                <h3 className="mt-5 font-heading text-[1.25rem] font-medium leading-tight">{t}</h3>
-                <p className="mt-3 font-body text-[0.93rem] leading-relaxed text-[#52525b]">{d}</p>
+                <h3 className="mt-5 font-heading t-h3">{t}</h3>
+                <p className="mt-3 font-body text-[16px] leading-relaxed text-[#52525b]">{d}</p>
               </motion.div>
             </Reveal>
           ))}
@@ -400,8 +400,8 @@ export function WhyChoose({ sectors, intro }) {
                 <span className="grid h-12 w-12 place-items-center rounded-full bg-[#2FE37A]">
                   <Icon size={22} strokeWidth={1.8} />
                 </span>
-                <h3 className="mt-6 font-heading text-[1.3rem] font-medium leading-tight">{t}</h3>
-                <p className="mt-3 font-body text-[0.95rem] leading-relaxed text-[#52525b]">{d}</p>
+                <h3 className="mt-6 font-heading t-h3">{t}</h3>
+                <p className="mt-3 font-body text-[16px] leading-relaxed text-[#52525b]">{d}</p>
               </motion.div>
             </Reveal>
           ))}
@@ -419,14 +419,14 @@ export function WhyChoose({ sectors, intro }) {
               key={s}
               variants={{ hidden: { opacity: 0, y: 16, scale: 0.95 }, show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.6, ease: E } } }}
               whileHover={{ y: -3 }}
-              className="flex cursor-default items-center gap-2 rounded-full bg-black/[0.04] px-4 py-2.5 font-body text-[0.9rem] ring-1 ring-black/10 transition-colors duration-300 hover:bg-[#2FE37A] hover:ring-[#2FE37A]"
+              className="flex cursor-default items-center gap-2 rounded-full bg-black/[0.04] px-4 py-2.5 font-body text-[14px] ring-1 ring-black/10 transition-colors duration-300 hover:bg-[#2FE37A] hover:ring-[#2FE37A]"
             >
               <Check size={14} className="text-black/60" /> {s}
             </motion.li>
           ))}
         </motion.ul>
         <Reveal className="mt-4">
-          <p className="font-body text-[0.9rem] text-black/50">Across Tier-1, Tier-2, and Tier-3 India.</p>
+          <p className="font-body text-[14px] text-black/50">Across Tier-1, Tier-2, and Tier-3 India.</p>
         </Reveal>
       </div>
     </section>
@@ -458,9 +458,9 @@ export function ClosingCTA() {
       />
       <div className="mx-auto max-w-[1100px] text-center">
         <Eyebrow dark center>Let’s begin</Eyebrow>
-        <Title dark center lines={["Ready to make your business", "the first choice in your city?"]} className="!text-[clamp(2rem,5.2vw,4.6rem)]" />
+        <Title dark center lines={["Ready to make your business", "the first choice in your city?"]} size="t-cta" />
         <Reveal delay={0.2}>
-          <p className="mx-auto mt-8 max-w-[640px] font-body text-[1.05rem] leading-relaxed text-white/75">
+          <p className="mx-auto mt-8 max-w-[640px] font-body text-[18px] leading-relaxed text-white/75">
             Discover how GTM Sage can strengthen your Google Maps ranking, AI search visibility, lead pipeline, and
             WhatsApp customer experience.
           </p>
@@ -469,14 +469,14 @@ export function ClosingCTA() {
           <Btn href="/contact">Get Your Free Visibility Scorecard</Btn>
           <a
             href="/contact"
-            className="group inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 font-body text-[15px] font-medium text-black transition-colors duration-300 hover:bg-white/80"
+            className="group inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 font-body text-[14px] font-semibold text-black transition-colors duration-300 hover:bg-white/80"
           >
             Schedule a Strategy Consultation
             <ArrowUpRight size={17} className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
           <a
             href="https://wa.me/910000000000"
-            className="group inline-flex h-12 items-center gap-2 rounded-full px-7 font-body text-[15px] font-medium text-white ring-1 ring-inset ring-white/40 transition-colors duration-300 hover:bg-white/10 hover:ring-white"
+            className="group inline-flex h-12 items-center gap-2 rounded-full px-7 font-body text-[14px] font-semibold text-white ring-1 ring-inset ring-white/40 transition-colors duration-300 hover:bg-white/10 hover:ring-white"
           >
             <MessageCircle size={17} /> Chat With Us on WhatsApp
           </a>

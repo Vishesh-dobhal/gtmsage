@@ -17,10 +17,10 @@ export function LogoMark({ className = "h-8 w-8" }) {
 
 export default function Logo({ className = "", markClass = "h-8 w-8" }) {
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
+    <span className={`inline-flex items-center gap-0.5 ${className}`} role="img" aria-label="GTM Sage">
       <LogoMark className={markClass} />
-      <span className="font-brand text-[1.65rem] font-extrabold leading-none tracking-[-0.04em]">
-        GTM Sage
+      <span aria-hidden="true" className="font-brand text-[1.65rem] font-extrabold leading-none tracking-[-0.04em]">
+        TM Sage
       </span>
     </span>
   );

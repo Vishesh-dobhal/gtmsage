@@ -53,7 +53,7 @@ function Reply({ text, instant }) {
             initial={instant ? false : { opacity: 0, y: 16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.6, ease: E }}
-            className="max-w-[88%] rounded-2xl rounded-br-md bg-[#2FE37A] px-4 py-3 font-body text-[0.88rem] leading-snug text-black"
+            className="max-w-[88%] rounded-2xl rounded-br-md bg-[#2FE37A] px-4 py-3 font-body text-[14px] leading-snug text-black"
           >
             {text}
           </motion.p>
@@ -86,7 +86,7 @@ function Group({ s, current }) {
         <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full">
           <Image src={PHOTOS.portrait} alt="" fill sizes="32px" className="object-cover object-[50%_20%]" />
         </span>
-        <p className="max-w-[84%] rounded-2xl rounded-bl-md bg-white px-4 py-3 font-body text-[0.88rem] leading-snug text-black ring-1 ring-black/10">
+        <p className="max-w-[84%] rounded-2xl rounded-bl-md bg-white px-4 py-3 font-body text-[14px] leading-snug text-black ring-1 ring-black/10">
           {s.action}
         </p>
       </motion.div>
@@ -119,7 +119,7 @@ export default function Journey() {
             <p className="tag-pill tag-pill--lime mb-5">
               {JOURNEY.eyebrow}
             </p>
-            <h2 className="mb-5 hidden max-w-[18ch] font-heading text-[clamp(1.9rem,3.4vw,2.9rem)] font-medium leading-[1.06] tracking-[-0.03em] lg:block">
+            <h2 className="mb-5 hidden max-w-[18ch] font-heading lg:block t-h2">
               {JOURNEY.title}
             </h2>
 
@@ -165,7 +165,7 @@ export default function Journey() {
                 <LogoMark className="h-6 w-6 text-black" />
               </span>
               <div className="leading-tight">
-                <p className="font-body text-[0.95rem] font-medium">GTM Sage Assistant</p>
+                <p className="font-body text-[16px] font-medium">GTM Sage Assistant</p>
                 <p className="flex items-center gap-1.5 font-body text-[0.75rem] text-[#52525b]">
                   <span className="relative flex h-2 w-2">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2FE37A] opacity-70" />
