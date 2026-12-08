@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { HOME } from "@/lib/content";
 
 const E = [0.22, 1, 0.36, 1];
 
@@ -69,18 +70,18 @@ export default function FinalCTA() {
           transition={{ duration: 0.7, ease: E }}
           className="eyebrow mx-auto mb-8 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2"
         >
-          <span className="h-2 w-2 animate-pulse rounded-full bg-lilac" /> Taking on new projects
+          <span className="h-2 w-2 animate-pulse rounded-full bg-lilac" /> Let&apos;s get started
         </motion.p>
 
         <motion.h2
-          className="h-display mx-auto max-w-[14ch] text-[clamp(2.8rem,8.4vw,7.4rem)]"
-          aria-label="Ready to grow beyond the ordinary?"
+          className="h-display mx-auto max-w-[16ch] text-[clamp(2.4rem,7vw,6rem)]"
+          aria-label={HOME.cta.lines.join(" ")}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.3 }}
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1 } } }}
         >
-          {["Ready to grow", "beyond the", "ordinary?"].map((l) => (
+          {HOME.cta.lines.map((l) => (
             <span key={l} className="block overflow-hidden pb-[0.08em]" aria-hidden="true">
               <motion.span
                 className="block"
@@ -102,7 +103,7 @@ export default function FinalCTA() {
           transition={{ duration: 0.8, delay: 0.3, ease: E }}
           className="sub mx-auto mb-12 mt-8 max-w-[520px] text-white/80"
         >
-          Let&apos;s turn your next idea into something people remember.
+          {HOME.cta.sub}
         </motion.p>
 
         <motion.div
@@ -111,7 +112,7 @@ export default function FinalCTA() {
           viewport={{ once: true }}
           transition={{ duration: 0.9, delay: 0.4, ease: E }}
         >
-          <MegaPill>Let&apos;s Talk</MegaPill>
+          <MegaPill>{HOME.cta.button}</MegaPill>
         </motion.div>
       </div>
     </section>

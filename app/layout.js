@@ -26,9 +26,9 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata = {
-  title: "GTM Sage — Digital experiences that move businesses forward",
+  title: "GTM Sage — Websites designed to convert visitors into customers",
   description:
-    "GTM Sage combines technology, design and digital marketing to help businesses build a stronger online presence, attract the right audience and turn ideas into meaningful growth.",
+    "GTMSAGE builds custom websites that turn everyday visitors into leads, using design, technology, and digital marketing.",
 };
 
 export const viewport = {

@@ -1,13 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { MousePointer2, ArrowUpRight, Search, Check } from "lucide-react";
+import { MousePointer2, ArrowUpRight, Search, Check, LayoutDashboard, FileText, Inbox, ShoppingBag, Star, Settings } from "lucide-react";
 
 /* Dark phone-style frame (the reference's WhatsApp / Instagram device) */
 export function Device({ children, className = "" }) {
   return (
     <div
-      className={`doodle relative h-[470px] w-[300px] shrink-0 overflow-hidden rounded-[28px] bg-[#000000] shadow-[0_30px_70px_rgba(0,0,0,0.35)] ${className}`}
+      className={`doodle relative h-[470px] w-[300px] shrink-0 overflow-hidden rounded-[28px] bg-[#000000] ring-1 ring-white/20 shadow-[0_30px_70px_rgba(0,0,0,0.35)] ${className}`}
     >
       {children}
     </div>
@@ -52,14 +53,23 @@ export function SiteVisual() {
         <motion.p {...grow(0.35)} className="text-[0.62rem] leading-snug text-white/60">
           Fast, beautiful and built to convert — from first scroll to final click.
         </motion.p>
-        <motion.div {...pop(0.6)} className="relative h-28 overflow-hidden rounded-2xl bg-gradient-to-br from-brand-400 via-brand-500 to-brand-600">
+        <motion.div {...pop(0.6)} className="relative h-32 overflow-hidden rounded-2xl bg-brand-800">
           <motion.div
-            className="absolute -right-5 -top-5 h-24 w-24 rounded-full bg-lilac/80"
-            animate={{ scale: [1, 1.15, 1] }}
-            transition={{ duration: 4, repeat: Infinity }}
-          />
-          <div className="absolute inset-x-0 bottom-0 h-12 rounded-t-[55%] bg-brand-800/55" />
+            className="absolute inset-0"
+            initial={{ scale: 1.25 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 3, ease: E }}
+          >
+            <Image src="/media/team-laptops.jpg" alt="" fill sizes="300px" className="object-cover" />
+          </motion.div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
           <span className="absolute left-3 top-3 rounded-full bg-black/80 px-2.5 py-1 text-[0.55rem] text-white">+128% more enquiries</span>
+          <motion.span
+            {...pop(1)}
+            className="absolute inset-x-0 bottom-3 mx-auto w-fit rounded-full bg-lilac px-5 py-1.5 text-[0.62rem] font-medium text-ink shadow-lg"
+          >
+            Get a quote
+          </motion.span>
         </motion.div>
         <div className="grid grid-cols-3 gap-2">
           {[
@@ -85,6 +95,79 @@ export function SiteVisual() {
       >
         <MousePointer2 size={22} fill="white" />
       </motion.div>
+    </Device>
+  );
+}
+
+/* 1b · Your own admin panel */
+export function AdminVisual() {
+  const nav = [LayoutDashboard, FileText, Inbox, ShoppingBag, Star, Settings];
+  const leads = [
+    ["Priya · WhatsApp", "New lead"],
+    ["Rahul · Website form", "Call back"],
+    ["Anita · Google", "Quote sent"],
+  ];
+  return (
+    <Device>
+      <div className="flex h-full">
+        <div className="flex w-12 flex-col items-center gap-3 border-r border-white/10 py-5">
+          {nav.map((Icon, i) => (
+            <motion.span
+              key={i}
+              {...pop(0.1 + i * 0.07)}
+              className={`grid h-7 w-7 place-items-center rounded-lg ${i === 1 ? "bg-lilac text-ink" : "bg-white/12 text-white/70"}`}
+            >
+              <Icon size={14} />
+            </motion.span>
+          ))}
+        </div>
+        <div className="flex-1 space-y-2.5 p-4">
+          <motion.div {...grow(0.1)} className="flex items-center justify-between">
+            <p className="text-[0.85rem] font-medium text-white">Your admin panel</p>
+            <span className="rounded-full bg-lilac px-2 py-0.5 text-[0.5rem] font-medium text-ink">Live</span>
+          </motion.div>
+          <motion.div {...pop(0.3)} className="rounded-xl bg-white/10 p-3">
+            <p className="text-[0.5rem] uppercase tracking-wide text-white/50">Edit · Home headline</p>
+            <div className="mt-1.5 flex items-center overflow-hidden text-[0.72rem] text-white">
+              <motion.span
+                className="overflow-hidden whitespace-nowrap"
+                initial={{ width: 0 }}
+                animate={{ width: "auto" }}
+                transition={{ delay: 0.7, duration: 1.4, ease: "linear" }}
+              >
+                Festive offer: 20% off this Diwali
+              </motion.span>
+              <motion.span className="ml-0.5 h-3 w-px bg-lilac" animate={{ opacity: [1, 0, 1] }} transition={{ duration: 1, repeat: Infinity }} />
+            </div>
+            <motion.div {...pop(2.1)} className="mt-2.5 flex items-center justify-between">
+              <span className="flex items-center gap-1 text-[0.5rem] text-white/60">
+                <Check size={10} className="text-lilac" /> No code · no waiting
+              </span>
+              <span className="rounded-full bg-lilac px-3 py-1 text-[0.55rem] font-medium text-ink">Publish</span>
+            </motion.div>
+          </motion.div>
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              ["24", "New leads"],
+              ["12", "Reviews"],
+              ["3", "Offers live"],
+            ].map(([v, l], i) => (
+              <motion.div key={l} {...pop(0.5 + i * 0.1)} className="rounded-xl bg-white/10 px-2 py-2 text-center">
+                <p className="text-[0.95rem] font-semibold text-lilac">{v}</p>
+                <p className="text-[0.48rem] text-white/60">{l}</p>
+              </motion.div>
+            ))}
+          </div>
+          <p className="pt-1 text-[0.5rem] uppercase tracking-wide text-white/50">Unified inbox</p>
+          {leads.map(([n, st], i) => (
+            <motion.div key={n} {...pop(1.0 + i * 0.12)} className="flex items-center gap-2 rounded-xl bg-white/8 p-2.5 text-[0.6rem] text-white">
+              <span className="h-5 w-5 rounded-full bg-brand-500/70" />
+              <span className="flex-1">{n}</span>
+              <span className={`rounded-full px-2 py-0.5 ${i === 0 ? "bg-lilac text-ink" : "bg-white/20"}`}>{st}</span>
+            </motion.div>
+          ))}
+        </div>
+      </div>
     </Device>
   );
 }
@@ -237,8 +320,10 @@ export function BrandVisual() {
               />
             </motion.svg>
           </motion.div>
-          <motion.div {...pop(1.05)} className="flex h-24 items-end rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 p-3">
-            <p className="text-[0.7rem] font-medium leading-tight text-black">Logo & brand kit</p>
+          <motion.div {...pop(1.05)} className="relative flex h-24 items-end overflow-hidden rounded-2xl bg-brand-800 p-3">
+            <Image src="/media/portrait-studio.jpg" alt="" fill sizes="150px" className="object-cover object-[50%_20%]" />
+            <span className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+            <p className="relative text-[0.7rem] font-medium leading-tight text-white">Logo & brand kit</p>
           </motion.div>
         </div>
         <motion.div {...pop(1.2)} className="mt-4 flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5">
@@ -451,6 +536,7 @@ export function FlowVisual() {
 
 export const VISUALS = {
   site: SiteVisual,
+  admin: AdminVisual,
   app: AppVisual,
   marketing: MarketingVisual,
   brand: BrandVisual,

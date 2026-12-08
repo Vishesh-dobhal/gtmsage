@@ -110,7 +110,7 @@ export default function Footer() {
         <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-[0.85rem] text-white/55 sm:flex-row sm:items-center">
           <span>© 2026 GTM Sage. All rights reserved.</span>
           <span className="flex gap-6">
-            <a href="#" className="transition-colors hover:text-white">Privacy</a>
+            <a href="/privacy-policy" className="transition-colors hover:text-white">Privacy</a>
             <a href="#" className="transition-colors hover:text-white">Terms</a>
           </span>
         </div>
