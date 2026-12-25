@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { E } from "@/components/services/fx";
 import { Btn } from "@/components/pages/Heroes";
+import { TEAM, WHATSAPP_URL } from "@/lib/content";
 
 /* ───────── helpers ───────── */
 const view = { once: true, amount: 0.25 };
@@ -433,6 +434,44 @@ export function WhyChoose({ sectors, intro }) {
   );
 }
 
+/* ───────── OUR TEAM ───────── */
+export function Team() {
+  return (
+    <section id="team" className="relative overflow-hidden border-t border-black/10 bg-white py-24 md:py-32">
+      <div className={wrap}>
+        <Eyebrow center>Our team</Eyebrow>
+        <Title center lines={["Know our team."]} />
+        <ul className="mt-14 flex flex-wrap justify-center gap-4">
+          {TEAM.map((m, i) => (
+            <li key={m.name} className="w-full max-w-[340px]">
+              <Reveal delay={i * 0.1}>
+                <motion.div
+                  whileHover={{ y: -6 }}
+                  className="flex flex-col items-center rounded-[1.75rem] p-8 text-center ring-1 ring-black/10 transition-shadow duration-500 hover:shadow-[0_30px_70px_rgba(0,0,0,0.10)]"
+                >
+                  <span aria-hidden="true" className="grid h-24 w-24 place-items-center rounded-full bg-[#2FE37A] font-heading t-h3 text-black">
+                    {m.name.split(" ").map((w) => w[0]).join("")}
+                  </span>
+                  <h3 className="mt-6 font-heading t-h3 text-black">{m.name}</h3>
+                  <a
+                    href={m.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${m.name} on LinkedIn`}
+                    className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-black px-6 font-body text-[14px] font-semibold text-white transition-colors duration-300 hover:bg-black/75"
+                  >
+                    LinkedIn <ArrowUpRight size={16} />
+                  </a>
+                </motion.div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 /* ───────── CLOSING CTA ───────── */
 export function ClosingCTA() {
   return (
@@ -475,7 +514,9 @@ export function ClosingCTA() {
             <ArrowUpRight size={17} className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
           <a
-            href="https://wa.me/910000000000"
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="group inline-flex h-12 items-center gap-2 rounded-full px-7 font-body text-[14px] font-semibold text-white ring-1 ring-inset ring-white/40 transition-colors duration-300 hover:bg-white/10 hover:ring-white"
           >
             <MessageCircle size={17} /> Chat With Us on WhatsApp

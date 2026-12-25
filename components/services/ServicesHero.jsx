@@ -62,7 +62,7 @@ function Badge() {
         </defs>
         <circle cx="60" cy="60" r="60" fill={LIME} />
         <text fill="#000" fontSize="11.5" fontWeight="600" letterSpacing="2.4" fontFamily="ManyChatGravity, sans-serif">
-          <textPath href="#badgeCircle">GET FOUND • GET TRUSTED • GET CHOSEN •</textPath>
+          <textPath href="#badgeCircle" textLength="272" lengthAdjust="spacingAndGlyphs">GET FOUND • GET TRUSTED • GET CHOSEN •</textPath>
         </text>
       </motion.svg>
       <span className="absolute inset-0 grid place-items-center text-black">
@@ -131,7 +131,7 @@ export default function ServicesHero() {
         }}
       />
 
-      <div className="mx-auto grid w-full max-w-[1320px] flex-1 items-center gap-10 px-4 pb-10 md:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6">
+      <div className="mx-auto grid w-full max-w-[1320px] flex-1 grid-cols-1 items-center gap-10 px-4 pb-10 md:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6">
         {/* copy */}
         <motion.div style={{ y: yCopy, opacity: fade }}>
           <motion.p
@@ -141,7 +141,7 @@ export default function ServicesHero() {
             className="tag-pill mb-6"
           >
             <span className="tag-pill__dot animate-pulse" />
-            <span className="truncate">{SERVICES_HERO.eyebrow}</span>
+            <span className="leading-snug">{SERVICES_HERO.eyebrow}</span>
           </motion.p>
 
           <h1

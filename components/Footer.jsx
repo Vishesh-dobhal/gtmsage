@@ -4,24 +4,10 @@ import { motion } from "framer-motion";
 import Logo, { LogoMark } from "./ui/Logo";
 import { FOOTER } from "@/lib/content";
 
-/* Minimal inline social glyphs (placeholders — link targets are "#") */
+/* Minimal inline social glyphs */
 const SOCIAL_ICONS = {
   LinkedIn: (
     <path d="M6.5 9.5v8M6.5 6.5v.01M10.5 17.5v-8m0 3.2c0-1.8 1.2-3.2 3-3.2s2.5 1.2 2.5 3.2v4.8" />
-  ),
-  Instagram: (
-    <>
-      <rect x="4" y="4" width="16" height="16" rx="4.5" />
-      <circle cx="12" cy="12" r="3.6" />
-      <path d="M16.8 7.2v.01" />
-    </>
-  ),
-  X: <path d="M5 5l14 14M19 5L5 19" />,
-  YouTube: (
-    <>
-      <rect x="3" y="6" width="18" height="12" rx="3.5" />
-      <path d="M10.5 9.5l4 2.5-4 2.5z" />
-    </>
   ),
 };
 
@@ -46,7 +32,7 @@ export default function Footer() {
             <Logo markClass="h-10 w-10" className="[&>span:last-child]:text-[2.4rem]" />
             <p className="mt-6 max-w-[430px] font-body text-[16px] leading-snug text-white/70">{FOOTER.blurb}</p>
 
-            <div className="mt-10 grid grid-cols-2 gap-8 sm:max-w-[560px]">
+            <div className="mt-10 grid grid-cols-1 gap-8 min-[480px]:grid-cols-2 sm:max-w-[560px]">
               <Col title="Services">
                 {FOOTER.services.map((s) => (
                   <li key={s.label}>
@@ -63,13 +49,15 @@ export default function Footer() {
                 <li className="flex gap-2 pt-2">
                   {FOOTER.socials.map((s) => (
                     <a
-                      key={s}
-                      href="#"
-                      aria-label={`${s} (placeholder)`}
+                      key={s.label}
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={s.label}
                       className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition-all duration-300 hover:-translate-y-1 hover:bg-lilac hover:text-ink"
                     >
                       <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                        {SOCIAL_ICONS[s]}
+                        {SOCIAL_ICONS[s.label]}
                       </svg>
                     </a>
                   ))}
@@ -80,7 +68,7 @@ export default function Footer() {
 
           {/* feature tile (the reference's "1M+ creators" video tile) */}
           <motion.a
-            href="#contact"
+            href="/contact"
             whileHover={{ scale: 1.012 }}
             transition={{ type: "spring", stiffness: 260, damping: 22 }}
             className="relative isolate flex min-h-[260px] flex-col justify-between overflow-hidden rounded-3xl bg-lilac p-6 text-ink sm:p-8 lg:min-h-[330px]"

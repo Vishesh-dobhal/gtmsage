@@ -4,6 +4,7 @@ import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } fr
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone, Users, Workflow, Target, Layers, Rocket, TrendingUp, Check, X } from "lucide-react";
 import { SplitLines, E } from "@/components/services/fx";
 import ContactForm from "@/components/pages/ContactForm";
+import { WHATSAPP_URL } from "@/lib/content";
 
 function Pill({ children }) {
   return (
@@ -325,7 +326,7 @@ export function WhyHero() {
 export function ContactHero() {
   const cards = [
     { Icon: Mail, t: "Email", v: "hello@gtmsage.com", href: "mailto:hello@gtmsage.com" },
-    { Icon: MessageCircle, t: "WhatsApp", v: "Chat with us", href: "https://wa.me/910000000000" },
+    { Icon: MessageCircle, t: "WhatsApp", v: "Chat with us", href: WHATSAPP_URL },
     { Icon: Phone, t: "Call", v: "Book a discovery call", href: "mailto:hello@gtmsage.com?subject=Discovery%20call" },
   ];
   return (

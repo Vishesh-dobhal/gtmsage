@@ -105,7 +105,7 @@ export default function Hero() {
       >
         <h1 className="shrink-0 font-heading t-h1" aria-label={HERO.lines.join(" ")}>
           {HERO.lines.map((line, i) => (
-            <span key={i} className="block overflow-hidden whitespace-nowrap pb-[0.07em]" aria-hidden="true">
+            <span key={i} className="block overflow-hidden pb-[0.07em] sm:whitespace-nowrap" aria-hidden="true">
               <span className="hero-rise block" style={{ "--d": `${0.1 + i * 0.08}s` }}>
                 {line}
               </span>
@@ -154,7 +154,7 @@ export default function Hero() {
             transition={{ duration: 1.3, delay: 0.5, ease: EASE }}
           >
             <Float amp={10} dur={7} rot={-3}>
-              <BrowserWindow url="gtmsage.com/your-next-launch">
+              <BrowserWindow url="gtmsage.in/your-next-launch">
                 <PageSkeleton delay={1.1} />
               </BrowserWindow>
             </Float>
@@ -232,7 +232,7 @@ export default function Hero() {
           transition={{ duration: 1, delay: 1, ease: EASE }}
         >
           <Float amp={8} dur={7} rot={-2}>
-            <BrowserWindow url="gtmsage.com">
+            <BrowserWindow url="gtmsage.in">
               <PageSkeleton delay={1.5} />
             </BrowserWindow>
           </Float>

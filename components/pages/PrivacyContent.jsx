@@ -7,7 +7,7 @@ import { E } from "@/components/services/fx";
 
 /* Fill-ins for the placeholders in the supplied copy — edit here. */
 const EFFECTIVE_DATE = "December 9, 2026";
-const WEBSITE = "gtmsage.vercel.app";
+const WEBSITE = "www.gtmsage.in";
 const EMAIL = "hello@gtmsage.com";
 
 const mail = (

@@ -76,7 +76,7 @@ export default function Navbar({ onLight = false }) {
 
           {/* right: log in + CTA */}
           <div className="flex items-center justify-end gap-5 xl:gap-9">
-            <a href="#contact" className="hidden whitespace-nowrap font-body text-[14px] font-medium uppercase sm:block">
+            <a href="/contact" className="hidden whitespace-nowrap font-body text-[14px] font-medium uppercase sm:block">
               Log in
             </a>
             <span className="hidden sm:block">

@@ -168,7 +168,7 @@ function ChatPanel({ onClose }) {
                 <a href={WA_URL} target="_blank" rel="noopener noreferrer" className={`${bubbleBtn} flex items-center justify-center gap-2`}>
                   <WhatsAppGlyph className="h-4 w-4" /> Continue on WhatsApp
                 </a>
-                <a href="#contact" onClick={onClose} className={bubbleBtn}>
+                <a href="/contact" onClick={onClose} className={bubbleBtn}>
                   Start a project
                 </a>
                 <button type="button" onClick={restart} className={`${bubbleBtn} flex items-center justify-center gap-2`}>
