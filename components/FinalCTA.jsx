@@ -19,7 +19,7 @@ function MegaPill({ children }) {
   return (
     <motion.a
       ref={ref}
-      href="mailto:hello@gtmsage.com"
+      href="mailto:hello@gtmsage.in"
       onPointerMove={move}
       whileTap={{ scale: 0.985 }}
       className="group relative mx-auto flex h-[56px] w-full max-w-[340px] items-center justify-center overflow-hidden rounded-full bg-lilac font-body text-[14px] font-semibold text-ink sm:h-[64px] sm:max-w-[380px] sm:text-lg"

@@ -325,9 +325,9 @@ export function WhyHero() {
 /* ───────── 3. CONTACT — white, concentric pulsing rings, contact cards ───────── */
 export function ContactHero() {
   const cards = [
-    { Icon: Mail, t: "Email", v: "hello@gtmsage.com", href: "mailto:hello@gtmsage.com" },
+    { Icon: Mail, t: "Email", v: "hello@gtmsage.in", href: "mailto:hello@gtmsage.in" },
     { Icon: MessageCircle, t: "WhatsApp", v: "Chat with us", href: WHATSAPP_URL },
-    { Icon: Phone, t: "Call", v: "Book a discovery call", href: "mailto:hello@gtmsage.com?subject=Discovery%20call" },
+    { Icon: Phone, t: "Call", v: "Book a discovery call", href: "mailto:hello@gtmsage.in?subject=Discovery%20call" },
   ];
   return (
     <section className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-white px-4 pb-16 pt-32 text-center text-black">

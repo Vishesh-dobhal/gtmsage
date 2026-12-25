@@ -25,13 +25,14 @@ const bricolage = Bricolage_Grotesque({
   display: "swap",
 });
 
-// Page titles and descriptions are reused for the share preview; the image is app/opengraph-image.js.
+// Page titles and descriptions are reused for the share preview; the image is app/opengraph-image.png.
 export const metadata = {
   metadataBase: new URL("https://www.gtmsage.in"),
   title: "GTM Sage — Websites designed to convert visitors into customers",
   description:
     "GTM Sage builds fast, conversion-focused websites and connects them with Google Business Profile, SEO, lead generation and chat automation, so regional businesses get found and get enquiries.",
-  openGraph: { type: "website", siteName: "GTM Sage", locale: "en_IN" },
+  alternates: { canonical: "./" },
+  openGraph: { type: "website", url: "./", siteName: "GTM Sage", locale: "en_IN" },
   twitter: { card: "summary_large_image" },
 };
 

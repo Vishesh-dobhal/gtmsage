@@ -50,7 +50,7 @@ function Orb() {
         />
         <motion.a
           ref={ref}
-          href="mailto:hello@gtmsage.com"
+          href="mailto:hello@gtmsage.in"
           onPointerMove={move}
           whileTap={{ scale: 0.96 }}
           style={{ "--x": "50%", "--y": "50%" }}
@@ -109,8 +109,8 @@ export default function ServicesCTA() {
         >
           <Orb />
         </motion.div>
-        <a href="mailto:hello@gtmsage.com" className="font-body text-[12px] uppercase tracking-[0.08em] text-[#52525b] transition-colors hover:text-black">
-          hello@gtmsage.com
+        <a href="mailto:hello@gtmsage.in" className="font-body text-[12px] uppercase tracking-[0.08em] text-[#52525b] transition-colors hover:text-black">
+          hello@gtmsage.in
         </a>
       </div>
 

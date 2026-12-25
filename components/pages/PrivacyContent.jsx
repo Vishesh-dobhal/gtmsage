@@ -8,7 +8,7 @@ import { E } from "@/components/services/fx";
 /* Fill-ins for the placeholders in the supplied copy — edit here. */
 const EFFECTIVE_DATE = "December 9, 2026";
 const WEBSITE = "www.gtmsage.in";
-const EMAIL = "hello@gtmsage.com";
+const EMAIL = "hello@gtmsage.in";
 
 const mail = (
   <a href={`mailto:${EMAIL}`} className="font-medium text-black underline decoration-[#2FE37A] decoration-2 underline-offset-4">
