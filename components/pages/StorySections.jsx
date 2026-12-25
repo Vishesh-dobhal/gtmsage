@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { E } from "@/components/services/fx";
 import { Btn } from "@/components/pages/Heroes";
-import { TEAM, WHATSAPP_URL } from "@/lib/content";
+import { GUIDE, WHATSAPP_URL } from "@/lib/content";
 
 /* ───────── helpers ───────── */
 const view = { once: true, amount: 0.25 };
@@ -434,39 +434,84 @@ export function WhyChoose({ sectors, intro }) {
   );
 }
 
-/* ───────── OUR TEAM ───────── */
-export function Team() {
+/* ───────── GUIDANCE ───────── */
+const guideTopics = [
+  "Not sure where to start online",
+  "Customers can’t find you on Google",
+  "Enquiries come in, but follow-ups slip",
+];
+
+export function Guidance() {
   return (
-    <section id="team" className="relative overflow-hidden border-t border-black/10 bg-white py-24 md:py-32">
+    <section id="guidance" className="bg-white py-16 md:py-24">
       <div className={wrap}>
-        <Eyebrow center>Our team</Eyebrow>
-        <Title center lines={["Know our team."]} />
-        <ul className="mt-14 flex flex-wrap justify-center gap-4">
-          {TEAM.map((m, i) => (
-            <li key={m.name} className="w-full max-w-[340px]">
-              <Reveal delay={i * 0.1}>
-                <motion.div
-                  whileHover={{ y: -6 }}
-                  className="flex flex-col items-center rounded-[1.75rem] p-8 text-center ring-1 ring-black/10 transition-shadow duration-500 hover:shadow-[0_30px_70px_rgba(0,0,0,0.10)]"
+        <div className="relative isolate grid gap-10 overflow-hidden rounded-[2rem] bg-black p-7 text-white md:p-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <motion.span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -top-32 -z-10 h-[440px] w-[440px] rounded-full bg-[radial-gradient(closest-side,rgba(47,227,122,0.35),transparent)]"
+            animate={{ scale: [1, 1.15, 1] }}
+            transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <div>
+            <Eyebrow dark>Guidance before you begin</Eyebrow>
+            <Title dark lines={["Have questions?", "Get clear guidance."]} />
+            <Reveal delay={0.1}>
+              <p className="mt-6 max-w-[520px] font-body text-[16px] leading-relaxed text-white/70">
+                Want to know more about what would work for your business? Start with a conversation. No jargon, just a
+                clear idea of your next step.
+              </p>
+            </Reveal>
+            <ul className="mt-7 space-y-3">
+              {guideTopics.map((t, i) => (
+                <li key={t}>
+                  <Reveal delay={0.15 + i * 0.1} y={18}>
+                    <span className="flex items-start gap-3 font-body text-[16px]">
+                      <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#2FE37A] text-black">
+                        <Check size={14} />
+                      </span>
+                      {t}
+                    </span>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Reveal delay={0.2}>
+            <div className="rounded-[1.75rem] bg-white p-7 text-black md:p-8">
+              <div className="flex items-center gap-4">
+                <span aria-hidden="true" className="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-[#2FE37A] font-heading t-h3">
+                  {GUIDE.name.split(" ").map((w) => w[0]).join("")}
+                </span>
+                <div>
+                  <p className="font-body text-[12px] uppercase tracking-[0.08em] text-black/50">Your point of contact</p>
+                  <h3 className="mt-1 font-heading t-h3">{GUIDE.name}</h3>
+                </div>
+              </div>
+              <p className="mt-6 font-body text-[16px] leading-relaxed text-[#52525b]">
+                Tell us a little about your business and ask anything you’d like to understand better.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-12 items-center gap-2 rounded-full bg-[#2FE37A] px-6 font-body text-[14px] font-semibold transition-colors duration-300 hover:bg-[#28c96b]"
                 >
-                  <span aria-hidden="true" className="grid h-24 w-24 place-items-center rounded-full bg-[#2FE37A] font-heading t-h3 text-black">
-                    {m.name.split(" ").map((w) => w[0]).join("")}
-                  </span>
-                  <h3 className="mt-6 font-heading t-h3 text-black">{m.name}</h3>
-                  <a
-                    href={m.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${m.name} on LinkedIn`}
-                    className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-black px-6 font-body text-[14px] font-semibold text-white transition-colors duration-300 hover:bg-black/75"
-                  >
-                    LinkedIn <ArrowUpRight size={16} />
-                  </a>
-                </motion.div>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+                  <MessageCircle size={17} /> Ask on WhatsApp
+                </a>
+                <a
+                  href={GUIDE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${GUIDE.name} on LinkedIn`}
+                  className="inline-flex h-12 items-center gap-2 rounded-full px-6 font-body text-[14px] font-semibold ring-1 ring-inset ring-black/20 transition-colors duration-300 hover:bg-black hover:text-white"
+                >
+                  LinkedIn <ArrowUpRight size={16} />
+                </a>
+              </div>
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
